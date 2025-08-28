@@ -1,0 +1,1467 @@
+{% extends "base.html" %}
+
+{% block title %}Create Invitation - EventCraft Pro{% endblock %}
+
+{% block content %}
+<style>
+    /* Modern Form Styling */
+    .create-invitation-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem;
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    .form-header {
+        text-align: center;
+        margin-bottom: 3rem;
+        padding-bottom: 2rem;
+        border-bottom: 3px solid #e9ecef;
+    }
+
+    .form-header h1 {
+        color: #2c3e50;
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+
+    .form-header p {
+        color: #6c757d;
+        font-size: 1.1rem;
+        margin: 0;
+    }
+
+    .template-info {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 1.5rem;
+        border-radius: 15px;
+        margin-bottom: 2rem;
+        text-align: center;
+    }
+
+    .template-info h3 {
+        margin: 0 0 0.5rem 0;
+        font-size: 1.3rem;
+    }
+
+    .template-info p {
+        margin: 0;
+        opacity: 0.9;
+    }
+
+    /* Form Steps */
+    .form-steps {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 3rem;
+        gap: 1rem;
+    }
+
+    .step-indicator {
+        display: flex;
+        align-items: center;
+        padding: 0.75rem 1.5rem;
+        background: #f8f9fa;
+        border: 2px solid #e9ecef;
+        border-radius: 25px;
+        color: #6c757d;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+    .step-indicator.active {
+        background: #007bff;
+        border-color: #007bff;
+        color: white;
+        transform: scale(1.05);
+    }
+
+    .step-indicator.completed {
+        background: #28a745;
+        border-color: #28a745;
+        color: white;
+    }
+
+    /* Form Sections */
+    .form-section {
+        background: #f8f9fa;
+        border-radius: 15px;
+        padding: 2rem;
+        margin-bottom: 2rem;
+        border: 1px solid #e9ecef;
+    }
+
+    .section-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 1.5rem;
+        padding-bottom: 1rem;
+        border-bottom: 2px solid #dee2e6;
+    }
+
+    .section-header i {
+        font-size: 1.5rem;
+        color: #007bff;
+        margin-right: 1rem;
+        width: 40px;
+        text-align: center;
+    }
+
+    .section-header h3 {
+        margin: 0;
+        color: #2c3e50;
+        font-size: 1.4rem;
+        font-weight: 600;
+    }
+
+    /* Form Grid Layout */
+    .form-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-group.full-width {
+        grid-column: 1 / -1;
+    }
+
+    .form-label {
+        display: block;
+        margin-bottom: 0.5rem;
+        color: #2c3e50;
+        font-weight: 600;
+        font-size: 0.95rem;
+    }
+
+    .form-label.required::after {
+        content: " *";
+        color: #dc3545;
+    }
+
+    .form-input, .form-textarea, .form-select {
+        width: 100%;
+        padding: 0.875rem 1rem;
+        border: 2px solid #e9ecef;
+        border-radius: 10px;
+        font-size: 1rem;
+        color: #2c3e50;
+        background: white;
+        transition: all 0.3s ease;
+        box-sizing: border-box;
+    }
+
+    .form-input:focus, .form-textarea:focus, .form-select:focus {
+        outline: none;
+        border-color: #007bff;
+        box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+        transform: translateY(-1px);
+    }
+
+    .form-textarea {
+        resize: vertical;
+        min-height: 100px;
+    }
+
+    .form-select {
+        cursor: pointer;
+    }
+
+    /* Style Selection */
+    .style-selection {
+        margin-bottom: 2rem;
+    }
+
+    .style-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 1rem;
+        margin-top: 1rem;
+    }
+
+    .style-option {
+        background: white;
+        border: 2px solid #e9ecef;
+        border-radius: 12px;
+        padding: 1.5rem 1rem;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        position: relative;
+    }
+
+    .style-option:hover {
+        border-color: #007bff;
+        background: #f8f9ff;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 123, 255, 0.15);
+    }
+
+    .style-option.selected {
+        border-color: #007bff;
+        background: #e3f2fd;
+        box-shadow: 0 4px 15px rgba(0, 123, 255, 0.2);
+    }
+
+    .style-option .emoji {
+        font-size: 2rem;
+        display: block;
+        margin-bottom: 0.5rem;
+    }
+
+    .style-option .label {
+        font-weight: 600;
+        color: #2c3e50;
+        font-size: 0.9rem;
+    }
+
+    /* File Upload */
+    .file-upload {
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .upload-area {
+        border: 2px dashed #dee2e6;
+        border-radius: 12px;
+        padding: 2rem;
+        text-align: center;
+        background: #f8f9fa;
+        transition: all 0.3s ease;
+    }
+
+    .upload-area:hover {
+        border-color: #007bff;
+        background: #e3f2fd;
+    }
+
+    .upload-area i {
+        font-size: 2rem;
+        color: #6c757d;
+        margin-bottom: 1rem;
+    }
+
+    .upload-area p {
+        margin: 0.5rem 0;
+        color: #2c3e50;
+        font-weight: 600;
+    }
+
+    .upload-area small {
+        color: #6c757d;
+        font-size: 0.875rem;
+    }
+
+    .image-preview {
+        margin-top: 1rem;
+        position: relative;
+        display: inline-block;
+    }
+
+    .image-preview img {
+        max-width: 150px;
+        max-height: 150px;
+        border-radius: 8px;
+        border: 2px solid #e9ecef;
+    }
+
+    .remove-btn {
+        position: absolute;
+        top: -10px;
+        right: -10px;
+        background: #dc3545;
+        color: white;
+        border: none;
+        border-radius: 50%;
+        width: 25px;
+        height: 25px;
+        font-size: 12px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+    }
+
+    .remove-btn:hover {
+        background: #c82333;
+        transform: scale(1.1);
+    }
+
+    /* Navigation Buttons */
+    .form-navigation {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 3rem;
+        padding-top: 2rem;
+        border-top: 2px solid #e9ecef;
+    }
+
+    .btn {
+        padding: 0.875rem 2rem;
+        border: none;
+        border-radius: 10px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .btn-secondary {
+        background: #6c757d;
+        color: white;
+    }
+
+    .btn-secondary:hover {
+        background: #5a6268;
+        transform: translateY(-1px);
+    }
+
+    .btn-primary {
+        background: #007bff;
+        color: white;
+    }
+
+    .btn-primary:hover {
+        background: #0056b3;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+    }
+
+    .btn-success {
+        background: #28a745;
+        color: white;
+    }
+
+    .btn-success:hover {
+        background: #218838;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .create-invitation-container {
+            padding: 1rem;
+            margin: 1rem;
+        }
+
+        .form-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .form-steps {
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .form-navigation {
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .btn {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+
+    /* Event-specific fields */
+    .event-specific-fields {
+        background: white;
+        border-radius: 10px;
+        padding: 1.5rem;
+        margin-top: 1rem;
+        border: 1px solid #dee2e6;
+    }
+
+    .event-specific-fields h4 {
+        color: #2c3e50;
+        margin-bottom: 1rem;
+        font-size: 1.1rem;
+        font-weight: 600;
+    }
+
+    /* Hidden sections */
+    .hidden {
+        display: none !important;
+    }
+
+    /* Form Steps */
+    .form-step {
+        display: none;
+    }
+
+    .form-step.active {
+        display: block;
+    }
+
+    /* Image Preview */
+    .image-preview {
+        margin-top: 10px;
+        text-align: center;
+    }
+
+    .image-preview img {
+        max-width: 150px;
+        max-height: 150px;
+        border-radius: 8px;
+        border: 2px solid #e9ecef;
+    }
+
+    .remove-btn {
+        position: absolute;
+        top: -10px;
+        right: -10px;
+        background: #dc3545;
+        color: white;
+        border: none;
+        border-radius: 50%;
+        width: 25px;
+        height: 25px;
+        font-size: 12px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .gallery-preview {
+        margin-top: 10px;
+    }
+
+    .gallery-preview img {
+        max-width: 100px;
+        max-height: 100px;
+        border-radius: 8px;
+        border: 2px solid #e9ecef;
+    }
+</style>
+
+<div class="create-invitation-container">
+    <!-- Form Header -->
+    <div class="form-header">
+        <h1>Create Your Invitation</h1>
+        <p>Design a beautiful digital invitation for your special event</p>
+    </div>
+
+    <!-- Template Information -->
+    {% if selected_template %}
+    <div class="template-info">
+        <h3>Selected Template: {{ selected_template|replace('_', ' ')|title }}</h3>
+        <p>You're creating a {{ selected_template|replace('_', ' ')|title }} invitation</p>
+    </div>
+    {% else %}
+    <div class="template-info alert alert-warning">
+        <h3><i class="fas fa-exclamation-triangle me-2"></i>No Template Selected</h3>
+        <p>Please <a href="{{ url_for('templates') }}" class="alert-link">select a template first</a> to see default values and create your invitation.</p>
+        <a href="{{ url_for('templates') }}" class="btn btn-primary">
+            <i class="fas fa-palette me-2"></i>Browse Templates
+        </a>
+    </div>
+    {% endif %}
+
+    <!-- Step Indicators -->
+    <div class="form-steps">
+        <div class="step-indicator active" id="step1-indicator">
+            <i class="fas fa-info-circle"></i>
+            <span>Event Details</span>
+        </div>
+        <div class="step-indicator" id="step2-indicator">
+            <i class="fas fa-images"></i>
+            <span>Photos & Create</span>
+        </div>
+
+    </div>
+
+    <form id="invitationForm" method="POST" action="{{ url_for('create_invitation') }}" enctype="multipart/form-data">
+        <!-- Hidden field for selected template -->
+        <input type="hidden" name="selectedTemplate" value="{{ selected_template }}">
+        
+        <!-- Step 1: Event Details -->
+        <div class="form-step active" id="step1">
+            <!-- Basic Event Information -->
+            <div class="form-section">
+                <div class="section-header">
+                    <i class="fas fa-info-circle"></i>
+                    <h3>Basic Event Information</h3>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label required">Event Title</label>
+                        <input type="text" class="form-input" id="eventTitle" name="eventTitle" 
+                               placeholder="e.g., Sarah & John's Wedding" required
+                               value="{% if current_user and selected_template %}{% if 'wedding' in selected_template %}{{ current_user.name }}'s Wedding{% elif 'birthday' in selected_template %}{{ current_user.name }}'s Birthday{% elif 'anniversary' in selected_template %}{{ current_user.name }}'s Anniversary{% elif 'graduation' in selected_template %}{{ current_user.name }}'s Graduation{% elif 'babyshower' in selected_template %}{{ current_user.name }}'s Babyshower{% elif 'retirement' in selected_template %}{{ current_user.name }}'s Retirement{% else %}{{ current_user.name }}'s {{ selected_template|replace('_', ' ')|title }}{% endif %}{% endif %}">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label required">Event Date</label>
+                        <input type="date" class="form-input" id="eventDate" name="eventDate" required>
+                    </div>
+                </div>
+
+                <div class="form-group full-width">
+                    <label class="form-label">Event Description</label>
+                    <textarea class="form-textarea" id="eventDescription" name="eventDescription" rows="4" 
+                              placeholder="Describe your event, add special instructions, or include a personal message...">{% if current_user and selected_template %}{% if 'wedding' in selected_template %}With immense joy and love, we invite you to celebrate our special day as we begin our journey of forever together. Your presence will make our celebration complete.{% elif 'birthday' in selected_template %}Join us for a day filled with laughter, joy, and wonderful memories as we celebrate another year of life's beautiful journey.{% elif 'anniversary' in selected_template %}Celebrate with us the beautiful years of love, commitment, and countless memories we've shared together.{% elif 'graduation' in selected_template %}Join us in celebrating this significant milestone and the beginning of a new chapter in life's journey.{% elif 'babyshower' in selected_template %}Share in our excitement as we prepare to welcome a precious new life into our family.{% elif 'retirement' in selected_template %}Celebrate with us as we mark the end of one chapter and the beginning of new adventures in life.{% else %}We cordially invite you to join us for this special celebration. Your presence will make this day even more memorable.{% endif %}{% endif %}</textarea>
+                    <small class="form-text">A loving message has been pre-filled for you. Feel free to customize it!</small>
+                </div>
+
+                <!-- Love Story Section for Weddings -->
+                {% if selected_template and 'wedding' in selected_template %}
+                <div class="form-group full-width">
+                    <label class="form-label">Love Story</label>
+                    <textarea class="form-textarea" id="loveStory" name="loveStory" rows="4" 
+                              placeholder="Share your beautiful love story...">Our love story began with a simple hello and grew into something beautiful. Every moment together has been a blessing, and now we're ready to take the next step in our journey of love and commitment. From our first meeting to this special day, every step has been guided by love, trust, and endless support for each other.</textarea>
+                    <small class="form-text">Your beautiful love story will be featured in the invitation!</small>
+                </div>
+                {% endif %}
+
+                <!-- Event Story Section for Other Events -->
+                {% if selected_template and 'wedding' not in selected_template %}
+                <div class="form-group full-width">
+                    <label class="form-label">Event Story</label>
+                    <textarea class="form-textarea" id="eventStory" name="eventStory" rows="4" 
+                              placeholder="Share your event story...">{% if 'birthday' in selected_template %}Another year of life's beautiful journey, filled with growth, learning, and wonderful experiences. Each birthday marks a new chapter of memories, achievements, and dreams coming true.{% elif 'anniversary' in selected_template %}Years of love, laughter, and countless memories that have made our bond stronger with each passing day. Every anniversary is a celebration of the beautiful journey we've shared together.{% elif 'graduation' in selected_template %}A journey of dedication, hard work, and determination that has led to this moment of achievement. This graduation represents not just an end, but the beginning of new possibilities and dreams.{% elif 'babyshower' in selected_template %}The anticipation of welcoming a precious new life, filled with hope, joy, and endless possibilities. This special time is about celebrating the miracle of new beginnings and the love that surrounds us.{% elif 'retirement' in selected_template %}A career filled with dedication, achievements, and memories that will last a lifetime. This retirement marks the beginning of new adventures and the time to enjoy the fruits of years of hard work.{% else %}A celebration of life's beautiful moments, filled with love, joy, and wonderful memories that we'll cherish forever.{% endif %}</textarea>
+                    <small class="form-text">Your event story will add a personal touch to the invitation!</small>
+                </div>
+                {% endif %}
+
+                <div class="form-group">
+                    <label class="form-label">Main Event Image</label>
+                    <input type="file" class="form-input" id="mainImage" name="mainImage" accept="image/*" onchange="previewImage(this, 'mainImagePreview')">
+                    <div id="mainImagePreview" class="image-preview" style="display: none;">
+                        <img src="" alt="Main Image Preview" style="max-width: 150px; max-height: 150px; border-radius: 8px; border: 2px solid #e9ecef; margin-top: 10px;">
+                        <button type="button" class="remove-btn" onclick="removeImage('mainImagePreview', 'mainImage')">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <small class="form-text">Upload a main image for your invitation background</small>
+                </div>
+            </div>
+
+            <!-- Style Selection -->
+            <div class="form-section">
+                <div class="section-header">
+                    <i class="fas fa-palette"></i>
+                    <h3>Event Style (Optional)</h3>
+                </div>
+
+                <p style="color: #6c757d; margin-bottom: 1rem;">
+                    Choose a style that matches your event theme, or leave unselected for a neutral design
+                </p>
+
+                <div class="style-grid">
+                    <div class="style-option" onclick="selectStyle('hindu', this)">
+                        <span class="emoji">🕉️</span>
+                        <span class="label">Hindu</span>
+                        <input type="radio" name="eventStyle" value="hindu" style="display: none;">
+                    </div>
+
+                    <div class="style-option" onclick="selectStyle('muslim', this)">
+                        <span class="emoji">☪️</span>
+                        <span class="label">Muslim</span>
+                        <input type="radio" name="eventStyle" value="muslim" style="display: none;">
+                    </div>
+
+                    <div class="style-option" onclick="selectStyle('christian', this)">
+                        <span class="emoji">✝️</span>
+                        <span class="label">Christian</span>
+                        <input type="radio" name="eventStyle" value="christian" style="display: none;">
+                    </div>
+
+                    <div class="style-option" onclick="selectStyle('general', this)">
+                        <span class="emoji">🌍</span>
+                        <span class="label">General</span>
+                        <input type="radio" name="eventStyle" value="general" style="display: none;">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Event-Specific Information -->
+            <div class="form-section" id="eventSpecificSection">
+                <div class="section-header">
+                    <i class="fas fa-star"></i>
+                    <h3>Event-Specific Details</h3>
+                </div>
+
+                <!-- Wedding Fields -->
+                <div id="weddingFields" class="event-specific-fields" style="display: none;">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">Bride's Name</label>
+                            <input type="text" class="form-input" id="brideName" name="brideName" placeholder="Bride's full name">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Groom's Name</label>
+                            <input type="text" class="form-input" id="groomName" name="groomName" placeholder="Groom's full name">
+                        </div>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">Muhurtham Time</label>
+                            <input type="time" class="form-input" id="muhurthamTime" name="muhurthamTime">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Reception Time</label>
+                            <input type="time" class="form-input" id="receptionTime" name="receptionTime">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Birthday Fields -->
+                <div id="birthdayFields" class="event-specific-fields" style="display: none;">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">Birthday Person's Name</label>
+                            <input type="text" class="form-input" id="birthdayPerson" name="birthdayPerson" placeholder="Name of the birthday person">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Age</label>
+                            <input type="number" class="form-input" id="age" name="age" placeholder="Age" min="1" max="120">
+                        </div>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">Start Time</label>
+                            <input type="time" class="form-input" id="startTime" name="startTime">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Dinner Time</label>
+                            <input type="time" class="form-input" id="dinnerTime" name="dinnerTime">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Baby Shower Fields -->
+                <div id="babyshowerFields" class="event-specific-fields" style="display: none;">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">Mother's Name</label>
+                            <input type="text" class="form-input" id="motherName" name="motherName" placeholder="Expecting mother's name">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Father's Name</label>
+                            <input type="text" class="form-input" id="fatherName" name="fatherName" placeholder="Expecting father's name">
+                        </div>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">Start Time</label>
+                            <input type="time" class="form-input" id="babyshowerStartTime" name="babyshowerStartTime">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">End Time</label>
+                            <input type="time" class="form-input" id="babyshowerEndTime" name="babyshowerEndTime">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Graduation Fields -->
+                <div id="graduationFields" class="event-specific-fields" style="display: none;">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">Graduate's Name</label>
+                            <input type="text" class="form-input" id="graduateName" name="graduateName" placeholder="Graduate's full name">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Degree</label>
+                            <input type="text" class="form-input" id="degree" name="degree" placeholder="e.g., Bachelor's Degree">
+                        </div>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">School/University</label>
+                            <input type="text" class="form-input" id="school" name="school" placeholder="School or university name">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Field of Study</label>
+                            <input type="text" class="form-input" id="major" name="major" placeholder="e.g., Computer Science">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Anniversary Fields -->
+                <div id="anniversaryFields" class="event-specific-fields" style="display: none;">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">Couple's Names</label>
+                            <input type="text" class="form-input" id="coupleNames" name="coupleNames" placeholder="e.g., Sarah & John">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Years of Marriage</label>
+                            <input type="number" class="form-input" id="marriageYears" name="marriageYears" placeholder="e.g., 25" min="1" max="100">
+                        </div>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">Dinner Time</label>
+                            <input type="time" class="form-input" id="anniversaryDinnerTime" name="anniversaryDinnerTime">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Party Time</label>
+                            <input type="time" class="form-input" id="partyTime" name="partyTime">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Retirement Fields -->
+                <div id="retirementFields" class="event-specific-fields" style="display: none;">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">Retiring Person's Name</label>
+                            <input type="text" class="form-input" id="honoreeName" name="honoreeName" placeholder="Full name of the retiring person">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Position/Title</label>
+                            <input type="text" class="form-input" id="position" name="position" placeholder="e.g., Senior Manager">
+                        </div>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">Company/Organization</label>
+                            <input type="text" class="form-input" id="company" name="company" placeholder="Company or organization name">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Career Start Year</label>
+                            <input type="number" class="form-input" id="startYear" name="startYear" placeholder="e.g., 1985" min="1900" max="2024">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 2: Photos & Additional Info -->
+        <div class="form-step" id="step2">
+            <!-- Event-specific photo sections based on template -->
+            <div id="eventPhotosSection">
+                <!-- This will be populated by JavaScript based on the selected template -->
+            </div>
+
+            <!-- Contact Information -->
+            <div class="form-section">
+                <div class="section-header">
+                    <i class="fas fa-address-book"></i>
+                    <h3>Contact Information</h3>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label required">Host Name</label>
+                        <input type="text" class="form-input" id="hostName" name="hostName" 
+                               value="{{ current_user.name if current_user else '' }}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Contact Phone</label>
+                        <input type="tel" class="form-input" id="contactPhone" name="contactPhone" 
+                               placeholder="Phone number for inquiries">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Contact Email</label>
+                        <input type="email" class="form-input" id="contactEmail" name="contactEmail" 
+                               value="{{ current_user.email if current_user else '' }}" placeholder="Email for inquiries">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Venue Address</label>
+                        <textarea class="form-textarea" id="venueAddress" name="venueAddress" rows="3" 
+                                  placeholder="Enter the venue address..."></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+        <!-- Navigation Buttons -->
+        <div class="form-navigation">
+            <button type="button" class="btn btn-secondary" id="prevBtn" onclick="previousStep()" style="display: none;">
+                <i class="fas fa-arrow-left"></i>
+                Previous
+            </button>
+
+            <div style="margin-left: auto;">
+                <button type="button" class="btn btn-primary" id="nextBtn" onclick="nextStep()">
+                    Next
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+
+                <button type="submit" class="btn btn-success" id="submitBtn" style="display: none;">
+                    <i class="fas fa-check"></i>
+                    Create Invitation
+                </button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<script>
+        let currentStep = 1;
+        const totalSteps = 2;
+
+        // Style selection
+        function selectStyle(style, element) {
+            // Remove selection from all options
+            document.querySelectorAll('.style-option').forEach(opt => opt.classList.remove('selected'));
+            // Select clicked option
+            element.classList.add('selected');
+            // Set radio button value
+            element.querySelector('input[type="radio"]').checked = true;
+        }
+
+        // Step navigation
+        function nextStep() {
+            console.log('nextStep called, currentStep:', currentStep, 'totalSteps:', totalSteps);
+            if (currentStep < totalSteps) {
+                // Hide current step
+                const currentStepElement = document.getElementById(`step${currentStep}`);
+                const nextStepElement = document.getElementById(`step${currentStep + 1}`);
+                
+                console.log('Current step element:', currentStepElement);
+                console.log('Next step element:', nextStepElement);
+                
+                if (currentStepElement) currentStepElement.classList.remove('active');
+                if (nextStepElement) nextStepElement.classList.add('active');
+
+                // Update step indicators
+                const currentIndicator = document.getElementById(`step${currentStep}-indicator`);
+                const nextIndicator = document.getElementById(`step${currentStep + 1}-indicator`);
+                
+                if (currentIndicator) currentIndicator.classList.remove('active');
+                if (nextIndicator) nextIndicator.classList.add('active');
+
+                currentStep++;
+                console.log('Step changed to:', currentStep);
+                updateNavigation();
+            }
+        }
+
+        function previousStep() {
+            if (currentStep > 1) {
+                document.getElementById(`step${currentStep}`).classList.remove('active');
+                document.getElementById(`step${currentStep - 1}`).classList.add('active');
+
+                document.getElementById(`step${currentStep}-indicator`).classList.remove('active');
+                document.getElementById(`step${currentStep - 1}`).classList.remove('completed');
+                document.getElementById(`step${currentStep - 1}-indicator`).classList.add('active');
+
+                currentStep--;
+                updateNavigation();
+            }
+        }
+
+        function updateNavigation() {
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const submitBtn = document.getElementById('submitBtn');
+
+            // Show/hide previous button
+            prevBtn.style.display = currentStep > 1 ? 'inline-flex' : 'none';
+
+            // Show/hide next/submit buttons
+            if (currentStep === totalSteps) {
+                nextBtn.style.display = 'none';
+                submitBtn.style.display = 'inline-flex';
+            } else {
+                nextBtn.style.display = 'inline-flex';
+                submitBtn.style.display = 'none';
+            }
+
+            // Mark completed steps
+            for (let i = 1; i < currentStep; i++) {
+                document.getElementById(`step${i}-indicator`).classList.add('completed');
+            }
+        }
+
+        // Image preview functions
+        function previewImage(input, previewId) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const preview = document.getElementById(previewId);
+                    if (preview) {
+                        preview.querySelector('img').src = e.target.result;
+                        preview.style.display = 'inline-block';
+                    }
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function removeImage(previewId, inputId) {
+            const preview = document.getElementById(previewId);
+            const input = document.getElementById(inputId);
+            if (preview) {
+                preview.style.display = 'none';
+                preview.querySelector('img').src = '';
+            }
+            if (input) {
+                input.value = '';
+            }
+        }
+
+        function previewMultipleImages(input, previewId) {
+            const preview = document.getElementById(previewId);
+            const grid = document.getElementById('galleryPreviewGrid');
+
+            if (!preview || !grid) return;
+
+            grid.innerHTML = '';
+
+            if (input.files && input.files.length > 0) {
+                Array.from(input.files).forEach((file, index) => {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        const imgDiv = document.createElement('div');
+                        imgDiv.style.cssText = 'position: relative; display: inline-block; margin: 0.5rem;';
+
+                        imgDiv.innerHTML = `
+                            <img src="${e.target.result}" alt="Gallery ${index + 1}" style="max-width: 100px; max-height: 100px; border-radius: 8px; border: 2px solid #e9ecef;">
+                            <button type="button" class="remove-btn" onclick="removeGalleryImage(this, ${index})" style="position: absolute; top: -10px; right: -10px; background: #dc3545; color: white; border: none; border-radius: 50%; width: 25px; height: 25px; font-size: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        `;
+
+                        grid.appendChild(imgDiv);
+                    };
+                    reader.readAsDataURL(file);
+                });
+
+                preview.style.display = 'block';
+            } else {
+                preview.style.display = 'none';
+            }
+        }
+
+        function removeGalleryImage(button, index) {
+            button.parentElement.remove();
+
+            // Update the file input by removing the specific file
+            const galleryInput = document.getElementById('galleryImages');
+            if (galleryInput && galleryInput.files.length > 0) {
+                const dt = new DataTransfer();
+                const files = Array.from(galleryInput.files);
+
+                files.forEach((file, i) => {
+                    if (i !== index) {
+                        dt.items.add(file);
+                    }
+                });
+
+                galleryInput.files = dt.files;
+
+                // Re-render the gallery preview
+                if (dt.files.length > 0) {
+                    previewMultipleImages(galleryInput, 'galleryImagesPreview');
+                } else {
+                    const preview = document.getElementById('galleryImagesPreview');
+                    if (preview) {
+                        preview.style.display = 'none';
+                    }
+                }
+            }
+        }
+
+        // Initialize form
+        document.addEventListener('DOMContentLoaded', function() {
+            updateNavigation();
+
+            // Set minimum date to today
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('eventDate').min = today;
+
+            // Show event-specific fields based on selected template
+            showEventSpecificFields();
+        });
+
+        // Show event-specific fields based on template
+        function showEventSpecificFields() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const template = urlParams.get('template') || '';
+
+            // Hide all event-specific sections first
+            document.querySelectorAll('.event-specific-fields').forEach(section => {
+                section.style.display = 'none';
+            });
+
+            // Show the appropriate section based on template
+            if (template.includes('wedding')) {
+                document.getElementById('weddingFields').style.display = 'block';
+                showEventPhotosSection('wedding');
+            } else if (template.includes('birthday')) {
+                document.getElementById('birthdayFields').style.display = 'block';
+                showEventPhotosSection('birthday');
+            } else if (template.includes('babyshower')) {
+                document.getElementById('babyshowerFields').style.display = 'block';
+                showEventPhotosSection('babyshower');
+            } else if (template.includes('graduation')) {
+                document.getElementById('graduationFields').style.display = 'block';
+                showEventPhotosSection('graduation');
+            } else if (template.includes('anniversary')) {
+                document.getElementById('anniversaryFields').style.display = 'block';
+                showEventPhotosSection('anniversary');
+            } else if (template.includes('retirement')) {
+                document.getElementById('retirementFields').style.display = 'block';
+                showEventPhotosSection('retirement');
+            }
+        }
+
+        // Show appropriate photo section in Step 2
+        function showEventPhotosSection(eventType) {
+            const photosSection = document.getElementById('eventPhotosSection');
+            let html = '';
+
+            if (eventType === 'wedding') {
+                html = `
+            <div class="form-section">
+                <div class="section-header">
+                    <i class="fas fa-heart"></i>
+                    <h3>Wedding Photos & Additional Details</h3>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label">Bride's Photo</label>
+                        <input type="file" class="form-input" id="brideImage" name="brideImage" accept="image/*" onchange="previewImage(this, 'brideImagePreview')">
+                        <div id="brideImagePreview" class="image-preview" style="display: none;">
+                            <img src="" alt="Bride Photo Preview" style="max-width: 150px; max-height: 150px; border-radius: 8px; border: 2px solid #e9ecef; margin-top: 10px;">
+                            <button type="button" class="remove-btn" onclick="removeImage('brideImagePreview', 'brideImage')">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <small class="form-hint">Upload bride's photo</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Groom's Photo</label>
+                        <input type="file" class="form-input" id="groomImage" name="groomImage" accept="image/*" onchange="previewImage(this, 'groomImagePreview')">
+                        <div id="groomImagePreview" class="image-preview" style="display: none;">
+                            <img src="" alt="Groom Photo Preview" style="max-width: 150px; max-height: 150px; border-radius: 8px; border: 2px solid #e9ecef; margin-top: 10px;">
+                            <button type="button" class="remove-btn" onclick="removeImage('groomImagePreview', 'groomImage')">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <small class="form-hint">Upload groom's photo</small>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Couple Photo</label>
+                    <input type="file" class="form-input" id="coupleImage" name="coupleImage" accept="image/*" onchange="previewImage(this, 'coupleImagePreview')">
+                    <div id="coupleImagePreview" class="image-preview" style="display: none;">
+                        <img src="" alt="Couple Photo Preview" style="max-width: 150px; max-height: 150px; border-radius: 8px; border: 2px solid #e9ecef; margin-top: 10px;">
+                        <button type="button" class="remove-btn" onclick="removeImage('coupleImagePreview', 'coupleImage')">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <small class="form-hint">Upload couple's photo together</small>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Gallery Images</label>
+                    <input type="file" class="form-input" id="galleryImages" name="galleryImages" accept="image/*" multiple onchange="previewMultipleImages(this, 'galleryImagesPreview')">
+                    <div id="galleryImagesPreview" class="gallery-preview" style="display: none; margin-top: 10px;">
+                        <div id="galleryPreviewGrid" style="display: flex; flex-wrap: wrap; gap: 10px;"></div>
+                    </div>
+                    <small class="form-hint">Upload multiple photos for the gallery (hold Ctrl/Cmd to select multiple)</small>
+                </div>
+            </div>
+        `;
+            } else if (eventType === 'birthday') {
+                html = `
+            <div class="form-section">
+                <div class="section-header">
+                    <i class="fas fa-birthday-cake"></i>
+                    <h3>Birthday Photos & Additional Details</h3>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Birthday Person's Photo</label>
+                    <input type="file" class="form-input" id="birthdayImage" name="birthdayImage" accept="image/*" onchange="previewImage(this, 'birthdayImagePreview')">
+                    <div id="birthdayImagePreview" class="image-preview" style="display: none;">
+                        <img src="" alt="Birthday Photo Preview" style="max-width: 150px; max-height: 150px; border-radius: 8px; border: 2px solid #e9ecef; margin-top: 10px;">
+                        <button type="button" class="remove-btn" onclick="removeImage('birthdayImagePreview', 'birthdayImage')">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <small class="form-hint">Upload birthday person's photo</small>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Gallery Images</label>
+                    <input type="file" class="form-input" id="galleryImages" name="galleryImages" accept="image/*" multiple onchange="previewMultipleImages(this, 'galleryImagesPreview')">
+                    <div id="galleryImagesPreview" class="gallery-preview" style="display: none; margin-top: 10px;">
+                        <div id="galleryPreviewGrid" style="display: flex; flex-wrap: wrap; gap: 10px;"></div>
+                    </div>
+                    <small class="form-hint">Upload multiple photos for the gallery</small>
+                </div>
+            </div>
+        `;
+            } else if (eventType === 'babyshower') {
+                html = `
+            <div class="form-section">
+                <div class="section-header">
+                    <i class="fas fa-baby"></i>
+                    <h3>Baby Shower Photos & Additional Details</h3>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Main Baby Photo</label>
+                    <input type="file" class="form-input" id="mainImage" name="mainImage" accept="image/*" onchange="previewImage(this, 'mainImagePreview')">
+                    <div id="mainImagePreview" class="image-preview" style="display: none;">
+                        <img src="" alt="Main Photo Preview" style="max-width: 150px; max-height: 150px; border-radius: 8px; border: 2px solid #e9ecef; margin-top: 10px;">
+                        <button type="button" class="remove-btn" onclick="removeImage('mainImagePreview', 'mainImage')">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <small class="form-hint">Upload main baby photo</small>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Gallery Images</label>
+                    <input type="file" class="form-input" id="galleryImages" name="galleryImages" accept="image/*" multiple onchange="previewMultipleImages(this, 'galleryImagesPreview')">
+                    <div id="galleryImagesPreview" class="gallery-preview" style="display: none; margin-top: 10px;">
+                        <div id="galleryPreviewGrid" style="display: flex; flex-wrap: wrap; gap: 10px;"></div>
+                    </div>
+                    <small class="form-hint">Upload multiple photos for the gallery</small>
+                </div>
+            </div>
+        `;
+            } else if (eventType === 'graduation') {
+                html = `
+            <div class="form-section">
+                <div class="section-header">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h3>Graduation Photos & Additional Details</h3>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Graduate Photo</label>
+                    <input type="file" class="form-input" id="graduateImage" name="graduateImage" accept="image/*" onchange="previewImage(this, 'graduateImagePreview')">
+                    <div id="graduateImagePreview" class="image-preview" style="display: none;">
+                        <img src="" alt="Graduate Photo Preview" style="max-width: 150px; max-height: 150px; border-radius: 8px; border: 2px solid #e9ecef; margin-top: 10px;">
+                        <button type="button" class="remove-btn" onclick="removeImage('graduateImagePreview', 'graduateImage')">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <small class="form-hint">Upload graduate's photo</small>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Main Graduation Photo</label>
+                    <input type="file" class="form-input" id="mainImage" name="mainImage" accept="image/*" onchange="previewImage(this, 'mainImagePreview')">
+                    <div id="mainImagePreview" class="image-preview" style="display: none;">
+                        <img src="" alt="Main Photo Preview" style="max-width: 150px; max-height: 150px; border-radius: 8px; border: 2px solid #e9ecef; margin-top: 10px;">
+                        <button type="button" class="remove-btn" onclick="removeImage('mainImagePreview', 'mainImage')">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <small class="form-hint">Upload main graduation ceremony photo</small>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Gallery Images</label>
+                    <input type="file" class="form-input" id="galleryImages" name="galleryImages" accept="image/*" multiple onchange="previewMultipleImages(this, 'galleryImagesPreview')">
+                    <div id="galleryImagesPreview" class="gallery-preview" style="display: none; margin-top: 10px;">
+                        <div id="galleryPreviewGrid" style="display: flex; flex-wrap: wrap; gap: 10px;"></div>
+                    </div>
+                    <small class="form-hint">Upload multiple photos for the gallery</small>
+                </div>
+            </div>
+        `;
+            } else if (eventType === 'anniversary') {
+                html = `
+            <div class="form-section">
+                <div class="section-header">
+                    <i class="fas fa-heart"></i>
+                    <h3>Anniversary Photos & Additional Details</h3>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Main Anniversary Photo</label>
+                    <input type="file" class="form-input" id="mainImage" name="mainImage" accept="image/*" onchange="previewImage(this, 'mainImagePreview')">
+                    <div id="mainImagePreview" class="image-preview" style="display: none;">
+                        <img src="" alt="Main Photo Preview" style="max-width: 150px; max-height: 150px; border-radius: 8px; border: 2px solid #e9ecef; margin-top: 10px;">
+                        <button type="button" class="remove-btn" onclick="removeImage('mainImagePreview', 'mainImage')">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <small class="form-hint">Upload main anniversary photo</small>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Couple Photo</label>
+                    <input type="file" class="form-input" id="coupleImage" name="coupleImage" accept="image/*" onchange="previewImage(this, 'coupleImagePreview')">
+                    <div id="coupleImagePreview" class="image-preview" style="display: none;">
+                        <img src="" alt="Couple Photo Preview" style="max-width: 150px; max-height: 150px; border-radius: 8px; border: 2px solid #e9ecef; margin-top: 10px;">
+                        <button type="button" class="remove-btn" onclick="removeImage('coupleImagePreview', 'coupleImage')">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <small class="form-hint">Upload couple's current photo</small>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Gallery Images</label>
+                    <input type="file" class="form-input" id="galleryImages" name="galleryImages" accept="image/*" multiple onchange="previewMultipleImages(this, 'galleryImagesPreview')">
+                    <div id="galleryImagesPreview" class="gallery-preview" style="display: none; margin-top: 10px;">
+                        <div id="galleryPreviewGrid" style="display: flex; flex-wrap: wrap; gap: 10px;"></div>
+                    </div>
+                    <small class="form-hint">Upload multiple photos from your journey together</small>
+                </div>
+            </div>
+        `;
+            } else if (eventType === 'retirement') {
+                html = `
+            <div class="form-section">
+                <div class="section-header">
+                    <i class="fas fa-chair"></i>
+                    <h3>Retirement Photos & Additional Details</h3>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Honoree Photo</label>
+                    <input type="file" class="form-input" id="honoreeImage" name="honoreeImage" accept="image/*" onchange="previewImage(this, 'honoreeImagePreview')">
+                    <div id="honoreeImagePreview" class="image-preview" style="display: none;">
+                        <img src="" alt="Honoree Photo Preview" style="max-width: 150px; max-height: 150px; border-radius: 8px; border: 2px solid #e9ecef; margin-top: 10px;">
+                        <button type="button" class="remove-btn" onclick="removeImage('honoreeImagePreview', 'honoreeImage')">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <small class="form-hint">Upload retiree's photo</small>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Main Retirement Photo</label>
+                    <input type="file" class="form-input" id="mainImage" name="mainImage" accept="image/*" onchange="previewImage(this, 'mainImagePreview')">
+                    <div id="mainImagePreview" class="image-preview" style="display: none;">
+                        <img src="" alt="Main Photo Preview" style="max-width: 150px; max-height: 150px; border-radius: 8px; border: 2px solid #e9ecef; margin-top: 10px;">
+                        <button type="button" class="remove-btn" onclick="removeImage('mainImagePreview', 'mainImage')">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <small class="form-hint">Upload main retirement celebration photo</small>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Gallery Images</label>
+                    <input type="file" class="form-input" id="galleryImages" name="galleryImages" accept="image/*" multiple onchange="previewMultipleImages(this, 'galleryImagesPreview')">
+                    <div id="galleryImagesPreview" class="gallery-preview" style="display: none; margin-top: 10px;">
+                        <div id="galleryPreviewGrid" style="display: flex; flex-wrap: wrap; gap: 10px;"></div>
+                    </div>
+                    <small class="form-hint">Upload multiple career highlight photos</small>
+                </div>
+            </div>
+        `;
+            } else if (eventType === 'graduation') {
+                html = `
+            <div class="form-section">
+                <div class="section-header">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h3>Graduation Photos & Additional Details</h3>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Graduate's Photo</label>
+                    <input type="file" class="form-input" id="graduateImage" name="graduateImage" accept="image/*" onchange="previewImage(this, 'graduateImagePreview')">
+                    <div id="graduateImagePreview" class="image-preview" style="display: none;">
+                        <img src="" alt="Graduate Photo Preview" style="max-width: 150px; max-height: 150px; border-radius: 8px; border: 2px solid #e9ecef; margin-top: 10px;">
+                        <button type="button" class="remove-btn" onclick="removeImage('graduateImagePreview', 'graduateImage')">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <small class="form-hint">Upload graduate's photo</small>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Gallery Images</label>
+                    <input type="file" class="form-input" id="galleryImages" name="galleryImages" accept="image/*" multiple onchange="previewMultipleImages(this, 'galleryImagesPreview')">
+                    <div id="galleryImagesPreview" class="gallery-preview" style="display: none; margin-top: 10px;">
+                        <div id="galleryPreviewGrid" style="display: flex; flex-wrap: wrap; gap: 10px;"></div>
+                    </div>
+                    <small class="form-hint">Upload multiple photos for the gallery</small>
+                </div>
+            </div>
+        `;
+            } else if (eventType === 'anniversary') {
+                html = `
+            <div class="form-section">
+                <div class="section-header">
+                    <i class="fas fa-heart"></i>
+                    <h3>Anniversary Photos & Additional Details</h3>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Couple Photo</label>
+                    <input type="file" class="form-input" id="coupleImage" name="coupleImage" accept="image/*" onchange="previewImage(this, 'coupleImagePreview')">
+                    <div id="coupleImagePreview" class="image-preview" style="display: none;">
+                        <img src="" alt="Couple Photo Preview" style="max-width: 150px; max-height: 150px; border-radius: 8px; border: 2px solid #e9ecef; margin-top: 10px;">
+                        <button type="button" class="remove-btn" onclick="removeImage('coupleImagePreview', 'coupleImage')">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <small class="form-hint">Upload couple's photo</small>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Gallery Images</label>
+                    <input type="file" class="form-input" id="galleryImages" name="galleryImages" accept="image/*" multiple onchange="previewMultipleImages(this, 'galleryImagesPreview')">
+                    <div id="galleryImagesPreview" class="gallery-preview" style="display: none; margin-top: 10px;">
+                        <div id="galleryPreviewGrid" style="display: flex; flex-wrap: wrap; gap: 10px;"></div>
+                    </div>
+                    <small class="form-hint">Upload multiple photos for the gallery</small>
+                </div>
+            </div>
+        `;
+            } else if (eventType === 'retirement') {
+                html = `
+            <div class="form-section">
+                <div class="section-header">
+                    <i class="fas fa-chair"></i>
+                    <h3>Retirement Photos & Additional Details</h3>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Honoree's Photo</label>
+                    <input type="file" class="form-input" id="honoreeImage" name="honoreeImage" accept="image/*" onchange="previewImage(this, 'honoreeImagePreview')">
+                    <div id="honoreeImagePreview" class="image-preview" style="display: none;">
+                        <img src="" alt="Honoree Photo Preview" style="max-width: 150px; max-height: 150px; border-radius: 8px; border: 2px solid #e9ecef; margin-top: 10px;">
+                        <button type="button" class="remove-btn" onclick="removeImage('honoreeImagePreview', 'honoreeImage')">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <small class="form-hint">Upload retiring person's photo</small>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Gallery Images</label>
+                    <input type="file" class="form-input" id="galleryImages" name="galleryImages" accept="image/*" multiple onchange="previewMultipleImages(this, 'galleryImagesPreview')">
+                    <div id="galleryImagesPreview" class="gallery-preview" style="display: none; margin-top: 10px;">
+                        <div id="galleryPreviewGrid" style="display: flex; flex-wrap: wrap; gap: 10px;"></div>
+                    </div>
+                    <small class="form-hint">Upload multiple photos for the gallery</small>
+                </div>
+            </div>
+        `;
+            } else {
+                // Default case for any other event types
+                html = `
+            <div class="form-section">
+                <div class="section-header">
+                    <i class="fas fa-images"></i>
+                    <h3>Event Photos & Additional Details</h3>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Main Event Image</label>
+                    <input type="file" class="form-input" id="mainImage" name="mainImage" accept="image/*" onchange="previewImage(this, 'mainImagePreview')">
+                    <div id="mainImagePreview" class="image-preview" style="display: none;">
+                        <img src="" alt="Main Image Preview" style="max-width: 150px; max-height: 150px; border-radius: 8px; border: 2px solid #e9ecef; margin-top: 10px;">
+                        <button type="button" class="remove-btn" onclick="removeImage('mainImagePreview', 'mainImage')">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <small class="form-hint">Upload main event image</small>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Gallery Images</label>
+                    <input type="file" class="form-input" id="galleryImages" name="galleryImages" accept="image/*" multiple onchange="previewMultipleImages(this, 'galleryImagesPreview')">
+                    <div id="galleryImagesPreview" class="gallery-preview" style="display: none; margin-top: 10px;">
+                        <div id="galleryPreviewGrid" style="display: flex; flex-wrap: wrap; gap: 10px;"></div>
+                    </div>
+                    <small class="form-hint">Upload multiple photos for the gallery</small>
+                </div>
+            </div>
+        `;
+            }
+
+            photosSection.innerHTML = html;
+        }
+
+        // Initialize the page when it loads
+        document.addEventListener('DOMContentLoaded', function() {
+            // Show event-specific fields and photos section
+            showEventSpecificFields();
+            
+            // If no specific template is selected, show default photos section
+            const urlParams = new URLSearchParams(window.location.search);
+            const template = urlParams.get('template') || '';
+            if (!template) {
+                showEventPhotosSection('general');
+                
+                // Show warning message
+                const templateInfo = document.querySelector('.template-info');
+                if (templateInfo) {
+                    templateInfo.style.display = 'block';
+                }
+            } else {
+                // Hide warning message if template is selected
+                const templateInfo = document.querySelector('.template-info.alert-warning');
+                if (templateInfo) {
+                    templateInfo.style.display = 'none';
+                }
+            }
+            
+            // Ensure form fields have values after a short delay
+            setTimeout(function() {
+                const eventTitleField = document.getElementById('eventTitle');
+                const eventDescriptionField = document.getElementById('eventDescription');
+                
+                // Set event title if empty
+                if (eventTitleField && !eventTitleField.value.trim()) {
+                    if (template.includes('wedding')) {
+                        eventTitleField.value = 'Beautiful Wedding Celebration';
+                    } else if (template.includes('birthday')) {
+                        eventTitleField.value = 'Birthday Party';
+                    } else if (template.includes('anniversary')) {
+                        eventTitleField.value = 'Anniversary Celebration';
+                    } else if (template.includes('graduation')) {
+                        eventTitleField.value = 'Graduation Ceremony';
+                    } else if (template.includes('babyshower')) {
+                        eventTitleField.value = 'Baby Shower';
+                    } else if (template.includes('retirement')) {
+                        eventTitleField.value = 'Retirement Party';
+                    } else {
+                        eventTitleField.value = 'Special Celebration';
+                    }
+                }
+                
+                // Set event description if empty
+                if (eventDescriptionField && !eventDescriptionField.value.trim()) {
+                    if (template.includes('wedding')) {
+                        eventDescriptionField.value = 'With immense joy and love, we invite you to celebrate our special day as we begin our journey of forever together. Your presence will make our celebration complete.';
+                    } else if (template.includes('birthday')) {
+                        eventDescriptionField.value = 'Join us for a day filled with laughter, joy, and wonderful memories as we celebrate another year of life\'s beautiful journey.';
+                    } else if (template.includes('anniversary')) {
+                        eventDescriptionField.value = 'Celebrate with us the beautiful years of love, commitment, and countless memories we\'ve shared together.';
+                    } else if (template.includes('graduation')) {
+                        eventDescriptionField.value = 'Join us in celebrating this significant milestone and the beginning of a new chapter in life\'s journey.';
+                    } else if (template.includes('babyshower')) {
+                        eventDescriptionField.value = 'Share in our excitement as we prepare to welcome a precious new life into our family.';
+                    } else if (template.includes('retirement')) {
+                        eventDescriptionField.value = 'Celebrate with us as we mark the end of one chapter and the beginning of new adventures in life.';
+                    } else {
+                        eventDescriptionField.value = 'We cordially invite you to join us for this special celebration. Your presence will make this day even more memorable.';
+                    }
+                }
+            }, 200);
+        });
+    </script>
+{% endblock %}

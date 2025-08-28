@@ -1,0 +1,982 @@
+{% extends "base.html" %}
+
+{% block title %}EventCraft Pro - Create Beautiful Invitations Online{% endblock %}
+
+{% block extra_head %}
+<style>
+/* Force new design styles inline */
+.hero-title .text-gradient-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero-section {
+    background: white !important;
+    color: #1f2937 !important;
+}
+
+.cta-section {
+    background: white !important;
+    color: #1f2937 !important;
+    border: 2px solid #e5e7eb;
+    border-radius: 1rem;
+}
+
+/* New Life Balance Animation Styles */
+.life-balance-container {
+    perspective: 1000px;
+    height: 500px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.life-balance-character {
+    position: relative;
+    transform-style: preserve-3d;
+    animation: character-float 4s ease-in-out infinite;
+}
+
+.character-body {
+    position: relative;
+    transform-style: preserve-3d;
+}
+
+.character-head {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #ffd89b 0%, #19547b 100%);
+    border-radius: 50%;
+    position: relative;
+    margin: 0 auto 10px;
+    animation: head-bob 3s ease-in-out infinite;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+}
+
+.character-face {
+    font-size: 2.5rem;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+}
+
+.character-torso {
+    width: 120px;
+    height: 140px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 20px;
+    margin: 0 auto;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+    position: relative;
+}
+
+/* Multiple Arms Animation */
+.character-arm {
+    position: absolute;
+    width: 70px;
+    height: 18px;
+    background: linear-gradient(135deg, #ffd89b 0%, #19547b 100%);
+    border-radius: 12px;
+    top: 120px;
+    transform-origin: center left;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.arm-left-1 {
+    left: -30px;
+    animation: left-arm-1-move 3s ease-in-out infinite;
+}
+
+.arm-left-2 {
+    left: -25px;
+    top: 100px;
+    animation: left-arm-2-move 3.5s ease-in-out infinite;
+}
+
+.arm-right-1 {
+    right: -30px;
+    transform-origin: center right;
+    animation: right-arm-1-move 3.2s ease-in-out infinite;
+}
+
+.arm-right-2 {
+    right: -25px;
+    top: 100px;
+    transform-origin: center right;
+    animation: right-arm-2-move 3.7s ease-in-out infinite;
+}
+
+.hand {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background: linear-gradient(135deg, #ffd89b 0%, #19547b 100%);
+    border-radius: 50%;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.left-hand-1 {
+    right: -20px;
+    top: -6px;
+}
+
+.left-hand-2 {
+    right: -20px;
+    top: -6px;
+}
+
+.right-hand-1 {
+    left: -20px;
+    top: -6px;
+}
+
+.right-hand-2 {
+    left: -20px;
+    top: -6px;
+}
+
+/* Items being held */
+.item-hold {
+    position: absolute;
+    top: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 2rem;
+    animation: item-glow 2s ease-in-out infinite alternate;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+}
+
+.champagne-flutes {
+    font-size: 1.8rem;
+    animation: champagne-bubble 2.5s ease-in-out infinite;
+}
+
+.engagement-ring {
+    font-size: 2.2rem;
+    animation: ring-sparkle 2s ease-in-out infinite;
+}
+
+.baby-rattle {
+    font-size: 2rem;
+    animation: rattle-shake 2.8s ease-in-out infinite;
+}
+
+.graduation-cap {
+    font-size: 2rem;
+    animation: cap-float 3s ease-in-out infinite;
+}
+
+.calendar-icon {
+    position: absolute;
+    bottom: -40px;
+    right: -20px;
+    font-size: 2.5rem;
+    animation: calendar-check 4s ease-in-out infinite;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+}
+
+.character-legs {
+    position: relative;
+    margin-top: 15px;
+}
+
+.leg {
+    width: 25px;
+    height: 90px;
+    background: linear-gradient(135deg, #36d1dc 0%, #5b86e5 100%);
+    border-radius: 15px;
+    display: inline-block;
+    margin: 0 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* Floating background elements */
+.floating-elements {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.floating-element {
+    position: absolute;
+    font-size: 2.5rem;
+    animation: float-around 5s ease-in-out infinite;
+    opacity: 0.7;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+}
+
+.element-1 {
+    top: 15%;
+    left: 15%;
+    animation-delay: 0s;
+}
+
+.element-2 {
+    top: 25%;
+    right: 15%;
+    animation-delay: 1s;
+}
+
+.element-3 {
+    top: 65%;
+    left: 10%;
+    animation-delay: 2s;
+}
+
+.element-4 {
+    bottom: 25%;
+    right: 20%;
+    animation-delay: 3s;
+}
+
+.element-5 {
+    bottom: 15%;
+    left: 25%;
+    animation-delay: 4s;
+}
+
+/* Enhanced Animations */
+@keyframes character-float {
+    0%, 100% { 
+        transform: translateY(0px) rotateY(0deg) scale(1); 
+    }
+    50% { 
+        transform: translateY(-20px) rotateY(8deg) scale(1.02); 
+    }
+}
+
+@keyframes head-bob {
+    0%, 100% { transform: rotate(0deg) translateY(0px); }
+    50% { transform: rotate(2deg) translateY(-3px); }
+}
+
+@keyframes left-arm-1-move {
+    0%, 100% { 
+        transform: rotate(0deg) translateY(0px) translateZ(10px); 
+    }
+    25% { 
+        transform: rotate(-25deg) translateY(-15px) translateZ(20px); 
+    }
+    75% { 
+        transform: rotate(15deg) translateY(10px) translateZ(5px); 
+    }
+}
+
+@keyframes left-arm-2-move {
+    0%, 100% { 
+        transform: rotate(0deg) translateY(0px) translateZ(10px); 
+    }
+    30% { 
+        transform: rotate(-20deg) translateY(-20px) translateZ(25px); 
+    }
+    70% { 
+        transform: rotate(10deg) translateY(15px) translateZ(0px); 
+    }
+}
+
+@keyframes right-arm-1-move {
+    0%, 100% { 
+        transform: rotate(0deg) translateY(0px) translateZ(10px); 
+    }
+    35% { 
+        transform: rotate(20deg) translateY(-18px) translateZ(22px); 
+    }
+    65% { 
+        transform: rotate(-12deg) translateY(12px) translateZ(3px); 
+    }
+}
+
+@keyframes right-arm-2-move {
+    0%, 100% { 
+        transform: rotate(0deg) translateY(0px) translateZ(10px); 
+    }
+    40% { 
+        transform: rotate(18deg) translateY(-22px) translateZ(28px); 
+    }
+    60% { 
+        transform: rotate(-8deg) translateY(18px) translateZ(-2px); 
+    }
+}
+
+@keyframes item-glow {
+    0% { 
+        transform: translateX(-50%) scale(1) translateZ(0px); 
+        filter: brightness(1) drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+    }
+    100% { 
+        transform: translateX(-50%) scale(1.3) translateZ(15px); 
+        filter: brightness(1.2) drop-shadow(0 8px 16px rgba(0,0,0,0.4));
+    }
+}
+
+@keyframes champagne-bubble {
+    0%, 100% { 
+        transform: translateX(-50%) scale(1) translateY(0px); 
+    }
+    50% { 
+        transform: translateX(-50%) scale(1.1) translateY(-8px); 
+    }
+}
+
+@keyframes ring-sparkle {
+    0%, 100% { 
+        transform: translateX(-50%) scale(1) rotate(0deg); 
+    }
+    25% { 
+        transform: translateX(-50%) scale(1.2) rotate(90deg); 
+    }
+    50% { 
+        transform: translateX(-50%) scale(1.1) rotate(180deg); 
+    }
+    75% { 
+        transform: translateX(-50%) scale(1.3) rotate(270deg); 
+    }
+}
+
+@keyframes rattle-shake {
+    0%, 100% { 
+        transform: translateX(-50%) scale(1) rotate(0deg); 
+    }
+    25% { 
+        transform: translateX(-50%) scale(1.1) rotate(-15deg); 
+    }
+    75% { 
+        transform: translateX(-50%) scale(1.1) rotate(15deg); 
+    }
+}
+
+@keyframes cap-float {
+    0%, 100% { 
+        transform: translateX(-50%) scale(1) translateY(0px); 
+    }
+    50% { 
+        transform: translateX(-50%) scale(1.15) translateY(-12px); 
+    }
+}
+
+@keyframes calendar-check {
+    0%, 100% { 
+        transform: scale(1) rotate(0deg); 
+    }
+    25% { 
+        transform: scale(1.1) rotate(5deg); 
+    }
+    75% { 
+        transform: scale(1.05) rotate(-3deg); 
+    }
+}
+
+@keyframes float-around {
+    0%, 100% { 
+        transform: translateY(0px) rotate(0deg) scale(1);
+        opacity: 0.5;
+    }
+    25% { 
+        transform: translateY(-25px) rotate(90deg) scale(1.15);
+        opacity: 0.8;
+    }
+    50% { 
+        transform: translateY(-15px) rotate(180deg) scale(0.9);
+        opacity: 1;
+    }
+    75% { 
+        transform: translateY(-35px) rotate(270deg) scale(1.25);
+        opacity: 0.6;
+    }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .life-balance-container {
+        height: 400px;
+    }
+    
+    .character-head {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .character-torso {
+        width: 90px;
+        height: 110px;
+    }
+    
+    .character-arm {
+        width: 50px;
+        height: 15px;
+    }
+    
+    .hand {
+        width: 25px;
+        height: 25px;
+    }
+    
+    .item-hold {
+        font-size: 1.5rem;
+    }
+    
+    .calendar-icon {
+        font-size: 2rem;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section py-5">
+    <div class="container">
+        <div class="row align-items-center min-vh-100">
+            <div class="col-lg-6">
+                <div class="hero-content">
+                    <h1 class="hero-title display-3 fw-bold mb-4">
+                        Fast. Easy. Effective.
+                        <span class="text-gradient-primary">EventCraft Pro.</span>
+                        <br>The Best Invitation Maker Online.
+                    </h1>
+                    <p class="hero-subtitle lead mb-4">
+                        Whether you want to build a new invitation from scratch or improve an existing one, let EventCraft Pro help you present your special moments with invitations that stand out.
+                    </p>
+                    <div class="hero-actions d-flex gap-3 flex-wrap">
+                        <a href="{{ url_for('templates') }}" class="btn btn-primary-custom btn-lg">
+                            <i class="fas fa-plus me-2"></i>Create New Invitation
+                        </a>
+                        <a href="{{ url_for('templates') }}" class="btn btn-secondary-custom btn-lg">
+                            <i class="fas fa-edit me-2"></i>Improve My Invitation
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="hero-visual text-center">
+                    <div class="life-balance-container">
+                        <div class="life-balance-character">
+                            <div class="character-body">
+                                <div class="character-head">
+                                    <div class="character-face">😊</div>
+                                </div>
+                                <div class="character-torso"></div>
+                                
+                                <!-- Left Arms -->
+                                <div class="character-arm arm-left-1">
+                                    <div class="hand left-hand-1">
+                                        <div class="item-hold champagne-flutes">🥂</div>
+                                    </div>
+                                </div>
+                                <div class="character-arm arm-left-2">
+                                    <div class="hand left-hand-2">
+                                        <div class="item-hold engagement-ring">💍</div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Right Arms -->
+                                <div class="character-arm arm-right-1">
+                                    <div class="hand right-hand-1">
+                                        <div class="item-hold baby-rattle">👶</div>
+                                    </div>
+                                </div>
+                                <div class="character-arm arm-right-2">
+                                    <div class="hand right-hand-2">
+                                        <div class="item-hold graduation-cap">🎓</div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Calendar Icon -->
+                                <div class="calendar-icon">📅</div>
+                                
+                                <div class="character-legs">
+                                    <div class="leg left-leg"></div>
+                                    <div class="leg right-leg"></div>
+                                </div>
+                            </div>
+                            
+                            <!-- Floating Background Elements -->
+                            <div class="floating-elements">
+                                <div class="floating-element element-1">🎉</div>
+                                <div class="floating-element element-2">🎂</div>
+                                <div class="floating-element element-3">🏆</div>
+                                <div class="floating-element element-4">💝</div>
+                                <div class="floating-element element-5">✨</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Template Selection Section -->
+<section class="template-selection py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title display-5 fw-bold mb-3">Pick an Invitation Template</h2>
+            <p class="section-subtitle lead text-muted">Choose a sleek design and layout to get started</p>
+        </div>
+        
+        <div class="row g-4">
+            <!-- Wedding Template -->
+            <div class="col-lg-3 col-md-6">
+                <div class="template-card">
+                    <div class="template-preview wedding-preview">
+                        <div class="template-overlay">
+                            <div class="template-icon">
+                                <i class="fas fa-heart"></i>
+                            </div>
+                            <div class="template-content">
+                                <h4 class="template-title">Wedding Elegant</h4>
+                                <p class="template-description">Perfect for your special day</p>
+                                <div class="template-tags">
+                                    <span class="tag">Wedding</span>
+                                    <span class="tag">Elegant</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="template-actions text-center mt-3">
+                        <a href="{{ url_for('templates') }}" class="btn btn-primary-custom w-100">
+                            Choose Template
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Birthday Template -->
+            <div class="col-lg-3 col-md-6">
+                <div class="template-card">
+                    <div class="template-preview birthday-preview">
+                        <div class="template-overlay">
+                            <div class="template-icon">
+                                <i class="fas fa-birthday-cake"></i>
+                            </div>
+                            <div class="template-content">
+                                <h4 class="template-title">Birthday Fun</h4>
+                                <p class="template-description">Celebrate in style</p>
+                                <div class="template-tags">
+                                    <span class="tag">Birthday</span>
+                                    <span class="tag">Fun</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="template-actions text-center mt-3">
+                        <a href="{{ url_for('templates') }}" class="btn btn-primary-custom w-100">
+                            Choose Template
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Anniversary Template -->
+            <div class="col-lg-3 col-md-6">
+                <div class="template-card">
+                    <div class="template-preview anniversary-preview">
+                        <div class="template-overlay">
+                            <div class="template-icon">
+                                <i class="fas fa-heart"></i>
+                            </div>
+                            <div class="template-content">
+                                <h4 class="template-title">Anniversary Golden</h4>
+                                <p class="template-description">Celebrate love & memories</p>
+                                <div class="template-tags">
+                                    <span class="tag">Anniversary</span>
+                                    <span class="tag">Golden</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="template-actions text-center mt-3">
+                        <a href="{{ url_for('templates') }}" class="btn btn-primary-custom w-100">
+                            Choose Template
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Baby Shower Template -->
+            <div class="col-lg-3 col-md-6">
+                <div class="template-card">
+                    <div class="template-preview babyshower-preview">
+                        <div class="template-overlay">
+                            <div class="template-icon">
+                                <i class="fas fa-baby"></i>
+                            </div>
+                            <div class="template-content">
+                                <h4 class="template-title">Baby Shower Sweet</h4>
+                                <p class="template-description">Welcome the little one</p>
+                                <div class="template-tags">
+                                    <span class="tag">Baby Shower</span>
+                                    <span class="tag">Sweet</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="template-actions text-center mt-3">
+                        <a href="{{ url_for('templates') }}" class="btn btn-primary-custom w-100">
+                            Choose Template
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-center mt-5">
+            <a href="{{ url_for('templates') }}" class="btn btn-primary-custom btn-lg">
+                <i class="fas fa-eye me-2"></i>View All Templates
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Process Section -->
+<section class="process-section py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title display-5 fw-bold mb-3">How It Works</h2>
+            <p class="section-subtitle lead text-muted">Create your perfect invitation in three simple steps</p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <div class="process-card text-center">
+                    <div class="process-icon mb-4">
+                        <i class="fas fa-palette fa-3x text-primary"></i>
+                    </div>
+                    <h4 class="process-title mb-3">Pick a Template</h4>
+                    <p class="process-description">Choose a sleek design and layout to get started.</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-4">
+                <div class="process-card text-center">
+                    <div class="process-icon mb-4">
+                        <i class="fas fa-edit fa-3x text-primary"></i>
+                    </div>
+                    <h4 class="process-title mb-3">Fill in the Details</h4>
+                    <p class="process-description">Type in a few words. Let our wizard fill the rest.</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-4">
+                <div class="process-card text-center">
+                    <div class="process-icon mb-4">
+                        <i class="fas fa-magic fa-3x text-primary"></i>
+                    </div>
+                    <h4 class="process-title mb-3">Customize & Share</h4>
+                    <p class="process-description">Make it truly yours. Uniqueness in a few clicks.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-center mt-5">
+            <div class="d-flex gap-3 justify-content-center flex-wrap">
+                <a href="{{ url_for('templates') }}" class="btn btn-primary-custom btn-lg">
+                    <i class="fas fa-plus me-2"></i>Create New Invitation
+                </a>
+                <a href="{{ url_for('templates') }}" class="btn btn-secondary-custom btn-lg">
+                    <i class="fas fa-edit me-2"></i>Improve My Invitation
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section py-5">
+    <div class="container text-center">
+        <h2 class="cta-title display-4 fw-bold mb-4">Ready to Create Something Amazing?</h2>
+        <p class="cta-subtitle lead mb-4">Join thousands of users who trust EventCraft Pro for their special moments</p>
+        <a href="{{ url_for('templates') }}" class="btn btn-primary-custom btn-lg">
+            <i class="fas fa-rocket me-2"></i>Get Started Now
+        </a>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+// Enhanced Animation Controller
+class AnimationController {
+    constructor() {
+        this.isPlaying = true;
+        this.speed = 1;
+        this.arms = [];
+        this.init();
+    }
+
+    init() {
+        // Get all arm elements
+        this.arms = document.querySelectorAll('.character-arm');
+        
+        // Add enhanced smooth animations
+        this.enhanceAnimations();
+        
+        // Add interactive controls
+        this.addControls();
+        
+        // Start the animation loop
+        this.animate();
+    }
+
+    enhanceAnimations() {
+        // Add smooth easing to all arm movements
+        this.arms.forEach((arm, index) => {
+            arm.style.transition = 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)';
+            
+            // Add hover effects
+            arm.addEventListener('mouseenter', () => {
+                if (this.isPlaying) {
+                    arm.style.transform = 'scale(1.1)';
+                    arm.style.filter = 'brightness(1.2)';
+                }
+            });
+            
+            arm.addEventListener('mouseleave', () => {
+                arm.style.transform = 'scale(1)';
+                arm.style.filter = 'brightness(1)';
+            });
+        });
+
+        // Add smooth character floating
+        const character = document.querySelector('.life-balance-character');
+        if (character) {
+            character.style.transition = 'all 0.5s cubic-bezier(0.4, 0, 0.2, 1)';
+        }
+    }
+
+    addControls() {
+        // Create control panel
+        const controlPanel = document.createElement('div');
+        controlPanel.className = 'animation-controls';
+        controlPanel.style.cssText = `
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px;
+            border-radius: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        `;
+
+        // Play/Pause button
+        const playPauseBtn = document.createElement('button');
+        playPauseBtn.innerHTML = '⏸️';
+        playPauseBtn.title = 'Pause Animation';
+        playPauseBtn.style.cssText = `
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        `;
+        
+        playPauseBtn.addEventListener('click', () => this.toggleAnimation());
+        controlPanel.appendChild(playPauseBtn);
+
+        // Speed control
+        const speedBtn = document.createElement('button');
+        speedBtn.innerHTML = '⚡';
+        speedBtn.title = 'Change Speed';
+        speedBtn.style.cssText = `
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        `;
+        
+        speedBtn.addEventListener('click', () => this.changeSpeed());
+        controlPanel.appendChild(speedBtn);
+
+        // Reset button
+        const resetBtn = document.createElement('button');
+        resetBtn.innerHTML = '🔄';
+        resetBtn.title = 'Reset Animation';
+        resetBtn.style.cssText = `
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        `;
+        
+        resetBtn.addEventListener('click', () => this.resetAnimation());
+        controlPanel.appendChild(resetBtn);
+
+        // Add control panel to container
+        const container = document.querySelector('.life-balance-container');
+        if (container) {
+            container.appendChild(controlPanel);
+        }
+
+        // Store references
+        this.playPauseBtn = playPauseBtn;
+        this.speedBtn = speedBtn;
+    }
+
+    toggleAnimation() {
+        this.isPlaying = !this.isPlaying;
+        
+        if (this.isPlaying) {
+            this.playPauseBtn.innerHTML = '⏸️';
+            this.playPauseBtn.title = 'Pause Animation';
+            this.resumeAnimations();
+        } else {
+            this.playPauseBtn.innerHTML = '▶️';
+            this.playPauseBtn.title = 'Play Animation';
+            this.pauseAnimations();
+        }
+    }
+
+    changeSpeed() {
+        const speeds = [0.5, 1, 1.5, 2];
+        const currentIndex = speeds.indexOf(this.speed);
+        const nextIndex = (currentIndex + 1) % speeds.length;
+        this.speed = speeds[nextIndex];
+        
+        // Update speed indicators
+        const speedIndicators = ['🐌', '🐢', '⚡', '🚀'];
+        this.speedBtn.innerHTML = speedIndicators[nextIndex];
+        this.speedBtn.title = `Speed: ${this.speed}x`;
+        
+        // Apply speed to animations
+        this.updateAnimationSpeed();
+    }
+
+    resetAnimation() {
+        // Reset all elements to initial position
+        this.arms.forEach(arm => {
+            arm.style.animation = 'none';
+            arm.offsetHeight; // Trigger reflow
+            arm.style.animation = null;
+        });
+        
+        // Reset character
+        const character = document.querySelector('.life-balance-character');
+        if (character) {
+            character.style.animation = 'none';
+            character.offsetHeight;
+            character.style.animation = null;
+        }
+    }
+
+    pauseAnimations() {
+        this.arms.forEach(arm => {
+            arm.style.animationPlayState = 'paused';
+        });
+        
+        const character = document.querySelector('.life-balance-character');
+        if (character) {
+            character.style.animationPlayState = 'paused';
+        }
+    }
+
+    resumeAnimations() {
+        this.arms.forEach(arm => {
+            arm.style.animationPlayState = 'running';
+        });
+        
+        const character = document.querySelector('.life-balance-character');
+        if (character) {
+            character.style.animationPlayState = 'running';
+        }
+    }
+
+    updateAnimationSpeed() {
+        this.arms.forEach(arm => {
+            arm.style.animationDuration = `${3 / this.speed}s`;
+        });
+        
+        const character = document.querySelector('.life-balance-character');
+        if (character) {
+            character.style.animationDuration = `${4 / this.speed}s`;
+        }
+    }
+
+    animate() {
+        if (!this.isPlaying) return;
+        
+        // Add subtle interactive movements
+        this.arms.forEach((arm, index) => {
+            const time = Date.now() * 0.001;
+            const offset = index * 0.5;
+            const wave = Math.sin(time + offset) * 2;
+            
+            if (this.isPlaying) {
+                arm.style.transform += ` translateY(${wave}px)`;
+            }
+        });
+        
+        requestAnimationFrame(() => this.animate());
+    }
+}
+
+// Initialize enhanced animations when page loads
+document.addEventListener('DOMContentLoaded', function() {
+    // Initialize animation controller
+    const animationController = new AnimationController();
+    
+    // Add some interactive effects
+    const character = document.querySelector('.life-balance-character');
+    if (character) {
+        character.addEventListener('click', () => {
+            character.style.transform = 'scale(1.05) rotateY(10deg)';
+            setTimeout(() => {
+                character.style.transform = 'scale(1) rotateY(0deg)';
+            }, 300);
+        });
+    }
+});
+
+// Intersection Observer for animations
+const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+};
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('animate-in');
+        }
+    });
+}, observerOptions);
+
+// Observe all elements that should animate
+document.querySelectorAll('.template-card, .process-card, .hero-content').forEach(el => {
+    observer.observe(el);
+});
+
+// Add smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+            target.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+    });
+});
+</script>
+{% endblock %}
